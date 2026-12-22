@@ -1,184 +1,193 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pantalla de Pago - GTQ</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    body {
-      background-color: #f4f6f9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 16px;
-    }
-    .card {
-      background-color: #ffffff;
-      width: 100%;
-      max-width: 400px;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-      padding: 24px;
-    }
-    .header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .badge {
-      display: inline-block;
-      background-color: #e6f0fa;
-      color: #0055a5;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 8px;
-    }
-    h1 {
-      font-size: 20px;
-      color: #1a1a1a;
-    }
-    .input-group {
-      margin-bottom: 24px;
-    }
-    .input-group label {
-      display: block;
-      font-size: 14px;
-      color: #555555;
-      margin-bottom: 8px;
-    }
-    .input-wrapper {
-      display: flex;
-      align-items: center;
-      border: 2px solid #dce1e7;
-      border-radius: 10px;
-      padding: 10px 14px;
-      transition: border-color 0.2s;
-    }
-    .input-wrapper:focus-within {
-      border-color: #0055a5;
-    }
-    .currency {
-      font-size: 18px;
-      font-weight: 700;
-      color: #333333;
-      margin-right: 10px;
-    }
-    input[type="number"] {
-      width: 100%;
-      border: none;
-      outline: none;
-      font-size: 22px;
-      font-weight: 600;
-      color: #1a1a1a;
-    }
-    .summary {
-      background-color: #f9fafb;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 24px;
-    }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      color: #4a4a4a;
-      margin-bottom: 10px;
-    }
-    .row.total {
-      border-top: 1px solid #e0e4e8;
-      padding-top: 12px;
-      margin-top: 12px;
-      margin-bottom: 0;
-      font-size: 17px;
-      font-weight: 700;
-      color: #1a1a1a;
-    }
-    button {
-      width: 100%;
-      background-color: #0055a5;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 14px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
-    button:hover {
-      background-color: #004080;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BI CUIK - Ingreso de Monto</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #003865;
+        }
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        @media (min-width: 450px) {
+            .container {
+                min-height: 680px;
+                border-radius: 16px;
+            }
+        }
+        .header {
+            text-align: center;
+            padding-top: 10px;
+        }
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #003865;
+        }
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: auto 0;
+            width: 100%;
+        }
+        .label-top {
+            font-size: 15px;
+            color: #5c6b73;
+            margin-bottom: 12px;
+        }
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid #00a9e0;
+            padding-bottom: 8px;
+            margin-bottom: 36px;
+            width: 80%;
+        }
+        .currency {
+            font-size: 28px;
+            font-weight: 700;
+            color: #003865;
+            margin-right: 8px;
+        }
+        input[type="number"] {
+            border: none;
+            outline: none;
+            font-size: 36px;
+            font-weight: 700;
+            color: #003865;
+            width: 160px;
+            text-align: left;
+            background: transparent;
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .result-box {
+            background-color: #f0f8ff;
+            border-radius: 12px;
+            padding: 20px;
+            width: 100%;
+            margin-bottom: 16px;
+        }
+        .result-label {
+            font-size: 14px;
+            color: #4a5568;
+            margin-bottom: 8px;
+        }
+        .result-amount {
+            font-size: 32px;
+            font-weight: 700;
+            color: #003865;
+        }
+        .copied-msg {
+            font-size: 14px;
+            color: #16a34a;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            height: 20px;
+        }
+        .copied-msg.show {
+            opacity: 1;
+        }
+        .btn-confirm {
+            background-color: #003865;
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-confirm:active {
+            background-color: #002647;
+        }
+    </style>
 </head>
 <body>
 
-  <div class="card">
+<div class="container">
     <div class="header">
-      <div class="badge">Sin contacto</div>
-      <h1>Pantalla de Pago - GTQ</h1>
+        <h1>Sin contacto</h1>
     </div>
 
-    <div class="input-group">
-      <label for="montoInput">Ingresa el monto</label>
-      <div class="input-wrapper">
-        <span class="currency">GTQ</span>
-        <input type="number" id="montoInput" placeholder="0.00" step="0.01" min="0">
-      </div>
+    <div class="main-content">
+        <p class="label-top">Ingresa el monto</p>
+        <div class="input-wrapper">
+            <span class="currency">GTQ</span>
+            <input type="number" id="montoInput" placeholder="0.00" step="0.01" inputmode="decimal" oninput="calcular()">
+        </div>
+
+        <div class="result-box">
+            <p class="result-label">Monto total con Servicio BI CUIK (1.5% + IVA)</p>
+            <p class="result-amount" id="resultado">0.00</p>
+        </div>
+
+        <p class="copied-msg" id="copiedMsg">¡Valor copiado al portapapeles!</p>
     </div>
 
-    <div class="summary">
-      <div class="row">
-        <span>Monto base:</span>
-        <span id="montoBase">GTQ 0.00</span>
-      </div>
-      <div class="row">
-        <span>Servicio de plataforma de pago (1.5%):</span>
-        <span id="comision">GTQ 0.00</span>
-      </div>
-      <div class="row">
-        <span>IVA de la comisión (12%):</span>
-        <span id="ivaComision">GTQ 0.00</span>
-      </div>
-      <div class="row total">
-        <span>Monto Total:</span>
-        <span id="montoTotal">GTQ 0.00</span>
-      </div>
-    </div>
+    <button class="btn-confirm" onclick="copiarResultado()">Confirmar</button>
+</div>
 
-    <button type="button" id="btnConfirmar">Confirmar</button>
-  </div>
+<script>
+    function calcular() {
+        const input = document.getElementById('montoInput').value;
+        const monto = parseFloat(input);
+        const resultadoEl = document.getElementById('resultado');
 
-  <script>
-    const montoInput = document.getElementById('montoInput');
-    const montoBaseEl = document.getElementById('montoBase');
-    const comisionEl = document.getElementById('comision');
-    const ivaComisionEl = document.getElementById('ivaComision');
-    const montoTotalEl = document.getElementById('montoTotal');
+        if (isNaN(monto) || monto <= 0) {
+            resultadoEl.textContent = "0.00";
+            return;
+        }
 
-    montoInput.addEventListener('input', () => {
-      const base = parseFloat(montoInput.value) || 0;
-      const comision = base * 0.015;
-      const iva = comision * 0.12;
-      const total = base + comision + iva;
+        // Comisión del 1.5% + 12% de IVA sobre esa comisión (1.5% * 1.12 = 1.68%)
+        const comision = monto * 0.015;
+        const ivaComision = comision * 0.12;
+        const total = monto + comision + ivaComision;
 
-      montoBaseEl.textContent = `GTQ ${base.toFixed(2)}`;
-      comisionEl.textContent = `GTQ ${comision.toFixed(2)}`;
-      ivaComisionEl.textContent = `GTQ ${iva.toFixed(2)}`;
-      montoTotalEl.textContent = `GTQ ${total.toFixed(2)}`;
-    });
+        resultadoEl.textContent = total.toFixed(2);
+    }
 
-    document.getElementById('btnConfirmar').addEventListener('click', () => {
-      alert(`Total a cobrar: ${montoTotalEl.textContent}`);
-    });
-  </script>
+    function copiarResultado() {
+        const textoCopiar = document.getElementById('resultado').textContent;
+        navigator.clipboard.writeText(textoCopiar).then(() => {
+            const msg = document.getElementById('copiedMsg');
+            msg.classList.add('show');
+            setTimeout(() => {
+                msg.classList.remove('show');
+            }, 2500);
+        });
+    }
+</script>
 
 </body>
 </html>
