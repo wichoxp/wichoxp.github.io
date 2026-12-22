@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantalla de Pago - GTQ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 24px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background-color: #e6f0fa;
+      color: #0055a5;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 20px;
+      color: #1a1a1a;
+    }
+    .input-group {
+      margin-bottom: 24px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 14px;
+      color: #555555;
+      margin-bottom: 8px;
+    }
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      border: 2px solid #dce1e7;
+      border-radius: 10px;
+      padding: 10px 14px;
+      transition: border-color 0.2s;
+    }
+    .input-wrapper:focus-within {
+      border-color: #0055a5;
+    }
+    .currency {
+      font-size: 18px;
+      font-weight: 700;
+      color: #333333;
+      margin-right: 10px;
+    }
+    input[type="number"] {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 22px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+    .summary {
+      background-color: #f9fafb;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #4a4a4a;
+      margin-bottom: 10px;
+    }
+    .row.total {
+      border-top: 1px solid #e0e4e8;
+      padding-top: 12px;
+      margin-top: 12px;
+      margin-bottom: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+    button {
+      width: 100%;
+      background-color: #0055a5;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #004080;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">
+      <div class="badge">Sin contacto</div>
+      <h1>Pantalla de Pago - GTQ</h1>
+    </div>
+
+    <div class="input-group">
+      <label for="montoInput">Ingresa el monto</label>
+      <div class="input-wrapper">
+        <span class="currency">GTQ</span>
+        <input type="number" id="montoInput" placeholder="0.00" step="0.01" min="0">
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="row">
+        <span>Monto base:</span>
+        <span id="montoBase">GTQ 0.00</span>
+      </div>
+      <div class="row">
+        <span>Servicio de plataforma de pago (1.5%):</span>
+        <span id="comision">GTQ 0.00</span>
+      </div>
+      <div class="row">
+        <span>IVA de la comisión (12%):</span>
+        <span id="ivaComision">GTQ 0.00</span>
+      </div>
+      <div class="row total">
+        <span>Monto Total:</span>
+        <span id="montoTotal">GTQ 0.00</span>
+      </div>
+    </div>
+
+    <button type="button" id="btnConfirmar">Confirmar</button>
+  </div>
+
+  <script>
+    const montoInput = document.getElementById('montoInput');
+    const montoBaseEl = document.getElementById('montoBase');
+    const comisionEl = document.getElementById('comision');
+    const ivaComisionEl = document.getElementById('ivaComision');
+    const montoTotalEl = document.getElementById('montoTotal');
+
+    montoInput.addEventListener('input', () => {
+      const base = parseFloat(montoInput.value) || 0;
+      const comision = base * 0.015;
+      const iva = comision * 0.12;
+      const total = base + comision + iva;
+
+      montoBaseEl.textContent = `GTQ ${base.toFixed(2)}`;
+      comisionEl.textContent = `GTQ ${comision.toFixed(2)}`;
+      ivaComisionEl.textContent = `GTQ ${iva.toFixed(2)}`;
+      montoTotalEl.textContent = `GTQ ${total.toFixed(2)}`;
+    });
+
+    document.getElementById('btnConfirmar').addEventListener('click', () => {
+      alert(`Total a cobrar: ${montoTotalEl.textContent}`);
+    });
+  </script>
+
+</body>
+</html>
