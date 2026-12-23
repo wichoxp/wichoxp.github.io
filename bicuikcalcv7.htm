@@ -238,7 +238,7 @@
 
         <!-- Botón Inferior -->
         <div class="bottom-section">
-            <button class="btn-confirmar" onclick="confirmarYVolver()">Confirmar</button>
+            <button class="btn-confirmar" onclick="confirmarYAbrirApp()">Confirmar</button>
         </div>
 
     </div>
@@ -299,12 +299,22 @@
             copiarMontoPuro(); // Copia automáticamente
         }
 
-        // Botón "Confirmar": calcula, copia y va atrás
-        function confirmarYVolver() {
+        // Botón "Confirmar": calcula, copia y abre Bi en Línea
+        function confirmarYAbrirApp() {
             realizarCalculo();
-            if (rawDigits && rawDigits !== "0") {
-                setTimeout(() => history.back(), 800);
-            }
+            if (!rawDigits || rawDigits === "0") return;
+
+            const paquete = "gt.com.bi.bienlinea";
+            const tienda = "https://play.google.com/store/apps/details?id=" + paquete;
+
+            // Espera breve para que alcance a copiarse el monto
+            setTimeout(() => {
+                window.location.href = "intent://#Intent;" +
+                    "action=android.intent.action.MAIN;" +
+                    "category=android.intent.category.LAUNCHER;" +
+                    "package=" + paquete + ";" +
+                    "S.browser_fallback_url=" + encodeURIComponent(tienda) + ";end";
+            }, 300);
         }
 
         // Copiar exclusivamente los dígitos al portapapeles
